@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sarga Vasantham Poster Creator</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #eef9ee;
+    text-align: center;
+    padding: 20px;
+  }
+
+  h2 {
+    color: #046d37;
+    font-weight: 700;
+  }
+
+  .poster-container {
+    width: 420px;
+    margin: 20px auto;
+    position: relative;
+    border: 2px solid #ccc;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    background: #fff;
+  }
+
+  #poster-image {
+    width: 100%;
+    border-radius: 10px;
+  }
+
+  .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    color: #000;
+    text-align: center;
+    font-weight: bold;
+  }
+
+  /* Text positions */
+  #category-text {
+    position: absolute;
+    top: 170px;
+    width: 100%;
+    font-size: 16px;
+  }
+
+  #program-text {
+    position: absolute;
+    top: 190px;
+    width: 100%;
+    font-size: 23px;
+  }
+
+  /* Photo Frame */
+  .photo-box {
+    position: absolute;
+    top: 240px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 140px;
+    height: 165px;
+    border: 3px solid rgb(0, 2, 0);
+    border-radius: 6px;
+    background-size: cover;
+    background-position: center;
+  }
+
+  /* Prize Badge — overlapping the top of the photo frame */
+  #prize-badge {
+    position: absolute;
+    top: 220px; /* touches the photo box top edge */
+    left: 32%;
+    transform: translateX(-50%);
+    width: 100px;
+    display: none;
+    z-index: 2; /* ensures it stays above photo */
+  }
+
+  #name-text {
+    position: absolute;
+    top: 420px;
+    width: 100%;
+    font-size: 24px;
+  }
+
+  #madrasa-text {
+    position: absolute;
+    top: 455px;
+    width: 100%;
+    font-size: 14px;
+  }
+
+  /* Form elements */
+  input[type="text"], select {
+    padding: 8px;
+    width: 90%;
+    border-radius: 6px;
+    border: 1px solid #aaa;
+    margin: 5px 0;
+  }
+
+  button {
+    background: darkgreen;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 10px;
+  }
+
+  button:hover {
+    background: green;
+  }
+
+  .download-btn {
+    background: #ff6600;
+  }
+</style>
+</head>
+<body>
+
+<h2>Sarga Vasantham 2025-26 Poster Maker</h2>
+
+<!-- Poster Display -->
+<div class="poster-container" id="poster">
+  <!-- Fixed Background -->
+  <img src="sarga_fix.jpg" id="poster-image" alt="Poster Template">
+
+  <!-- Prize Badge (on top of photo frame) -->
+  <img id="prize-badge" src="" alt="Prize Badge">
+
+  <!-- Overlay Texts -->
+  <div class="overlay">
+    <div id="category-text">(CATEGORY)</div>
+    <div id="program-text">(PROGRAM NAME)</div>
+    <div class="photo-box" id="photo-box"></div>
+    <div id="name-text">(NAME)</div>
+    <div id="madrasa-text">(MADRASA NAME)</div>
+  </div>
+</div>
+
+<!-- Controls -->
+<div class="field">
+  <label><b>Select Prize Badge:</b></label><br>
+  <select id="badge" onchange="changeBadge()">
+    <option value="">SELECT PRIZE</option>
+    <option value="1st.png">1st PRIZE</option>
+    <option value="2nd.png">2nd PRIZE</option>
+    <option value="3rd.png">3rd PRIZE</option>
+  </select>
+</div>
+
+<div class="field">
+  <label><b>Select Category:</b></label><br>
+  <select id="category">
+    <option value="">Select Category</option>
+    <option>KIDS</option>
+    <option>CHILDREN</option>
+    <option>SUB JUNIOR</option>
+    <option>JUNIOR BOYS</option>
+    <option>JUNIOR GIRLS</option>
+    <option>SENIOR BOYS</option>
+    <option>SENIOR GIRLS</option>
+  </select>
+</div>
+
+<div class="field">
+  <label><b>Select Program:</b></label><br>
+  <select id="program">
+    <option value="">Select Program</option>
+    <option>ISLAMIC SONG MALAYALAM</option>
+    <option>ISLAMIC SONG ARABIC</option>
+    <option>MAPPILAPPATTU</option>
+    <option>ISLAMIC GROUP SONG MALAYALAM</option>
+    <option>GROUP SONG ARABIC</option>
+    <option>ACTION SONG</option>
+    <option>STORY TELLING</option>
+    <option>SPEECH ENGLISH</option>
+    <option>SPEECH MALAYALAM</option>
+    <option>SPEECH ARABIC</option>
+    <option>NURSERY RHYMES ENGLISH</option>
+    <option>POETRY RECITATION ARABIC</option>
+    <option>WORD FORMATION</option>
+    <option>MEMORY TEST</option>
+    <option>COLORING (CRAYON)</option>
+    <option>HAND WRITING MALAYALAM</option>
+    <option>HAND WRITING ARABIC</option>
+    <option>WORD OF MOUTH ARABIC</option>
+    <option>CALLIGRAPHY ARABIC</option>
+    <option>SOUND WRITING</option>
+    <option>SONG WRITING MALAYALAM</option>
+    <option>DISSERTATION ENGLISH</option>
+    <option>POSTER DESIGNING (DIGITAL)</option>
+    <option>VIDEO MAKING</option>
+    <option>POWERPOINT PRESENTATION MALAYALAM (BOY)</option>
+    <option>POWERPOINT PRESENTATION ENGLISH (BOY)</option>
+    <option>POWERPOINT PRESENTATION MALAYALAM (GIRL)</option>
+    <option>POWERPOINT PRESENTATION ENGLISH (GIRL)</option>
+    <option>QURAN RECITATION</option>
+    <option>HIFL</option>
+    <option>WORD PAYET</option>
+    <option>QUIZ</option>
+  </select>
+</div>
+
+<div class="field">
+  <input type="text" id="name" placeholder="Enter Name">
+</div>
+
+<div class="field">
+  <label><b>Select Madrasa:</b></label><br>
+  <select id="madrasa">
+    <option value="">Select Madrasa</option>
+    <option>AL HIKMA SALAFI MADRASA THODIKAPPULAM</option>
+    <option>AL HIKMA SALAFI MADRASA VANIYAMBALAM</option>
+    <option>AL MADRASATHU SALAFIYYA MANHAPETTY</option>
+    <option>AL MADRASATHUL ISLAHIYYA MARUTHUNGAL</option>
+    <option>AL MADRASATHU SALAFIYYA THARISH</option>
+    <option>MADRASATHUL HIKMA PUTTAMANNA</option>
+    <option>SALAFI MADRASA EPIKKAD</option>
+    <option>AL HIKMA SALAFI MADRASA THALIYANKUND</option>
+  </select>
+</div>
+
+<div class="field">
+  <label><b>Upload Photo:</b></label><br>
+  <input type="file" id="photo-upload" accept="image/*">
+</div>
+
+<!-- Buttons -->
+<button onclick="updatePoster()">Preview Poster</button>
+<button class="download-btn" onclick="downloadPoster()">Download Poster</button>
+
+<!-- html2canvas -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+function updatePoster() {
+  document.getElementById('category-text').textContent = document.getElementById('category').value || '(CATEGORY)';
+  document.getElementById('program-text').textContent = document.getElementById('program').value || '(PROGRAM NAME)';
+  document.getElementById('name-text').textContent = document.getElementById('name').value || '(NAME)';
+  document.getElementById('madrasa-text').textContent = document.getElementById('madrasa').value || '(MADRASA NAME)';
+}
+
+function changeBadge() {
+  const selected = document.getElementById('badge').value;
+  const badge = document.getElementById('prize-badge');
+  if (selected) {
+    badge.src = selected;
+    badge.style.display = "block";
+  } else {
+    badge.style.display = "none";
+  }
+}
+
+document.getElementById('photo-upload').addEventListener('change', function(event) {
+  const file = event.target.files[0];
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      document.getElementById('photo-box').style.backgroundImage = `url(${e.target.result})`;
+    };
+    reader.readAsDataURL(file);
+  }
+});
+
+function downloadPoster() {
+  html2canvas(document.getElementById('poster')).then(canvas => {
+    const link = document.createElement('a');
+    link.download = 'Sarga_Poster.png';
+    link.href = canvas.toDataURL();
+    link.click();
+  });
+}
+</script>
+
+</body>
+</html>
